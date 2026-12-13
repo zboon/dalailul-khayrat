@@ -235,7 +235,7 @@ function onNavigated(kind, idx){
 /* The banner lives on <body>, outside #app, so re-rendering never wipes it. */
 function renderSessionBanner(){
   let el = document.getElementById('session-banner');
-  if(!session.role){ if(el) el.remove(); return; }
+  if(!session.role){ if(el) el.remove(); const rb = document.getElementById('session-resume'); if(rb) rb.remove(); return; }
   if(!el){ el = document.createElement('div'); el.id = 'session-banner'; document.body.appendChild(el); }
   el.className = 'session-banner' + (session.paused && !session.leaderless ? ' paused' : '') + (session.leaderless ? ' open-mic' : '');
   const label = session.leaderless ? 'Mic open'
@@ -253,6 +253,16 @@ function renderSessionBanner(){
     ${(session.paused && !session.leaderless) ? `<button onclick="resumeFollowing()">Resume</button>` : ''}
     <button onclick="shareSession()" aria-label="Share this session">Share</button>
     <button onclick="leaveSession()">Leave</button>`;
+  /* A paused follower gets a large Resume at the foot of the screen, where a
+     thumb is, instead of only the small chip up in the banner. */
+  let bar = document.getElementById('session-resume');
+  const need = session.role === 'follower' && session.paused && !session.leaderless;
+  if(need && !bar){
+    bar = document.createElement('button'); bar.id = 'session-resume'; bar.type = 'button';
+    bar.className = 'session-resume'; bar.onclick = () => resumeFollowing();
+    bar.textContent = 'Resume following the leader';
+    document.body.appendChild(bar);
+  } else if(!need && bar){ bar.remove(); }
 }
 
 /* Tapping the banner's status shows the counters. Two people on two phones

@@ -200,7 +200,7 @@ function connectSession(code, role, opts){
       if(session.role !== 'follower') return;
       /* Note it even while paused — applyRemoteSpot records his place and
          then declines to move us. That way Resume lands on his current line. */
-      applyRemoteSpot(payload.kind, payload.idx, payload.verse, payload.frac);
+      applyRemoteSpot(payload.kind, payload.idx, payload.verse, payload.frac, payload.edge);
     });
     /* The leader's heartbeat. Any message would do, but he may sit still on
        one page for a long stretch, so he says so explicitly. */

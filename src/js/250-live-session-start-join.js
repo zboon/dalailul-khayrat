@@ -56,7 +56,7 @@ function resumeFollowing(){
   if(at){
     applyRemoteNav(at.kind, at.idx);
     /* Come back to the leader's LINE, not just his chapter. */
-    if(typeof at.verse === 'number') spotGoTo(at.kind, at.idx, at.verse, at.frac);
+    if(typeof at.verse === 'number') spotGoTo(at.kind, at.idx, at.verse, at.frac, at.edge);
   }
   spotExpectedY = null;
   setSessionStatus('Following the leader.');
